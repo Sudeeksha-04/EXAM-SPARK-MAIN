@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smarteve-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.16
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        # Add your frontend origins (comma-separated). Update this value in Render dashboard if you
+        # prefer not to store preview domains here. Example:
+        # value: https://exam-spark-alpha.vercel.app,https://exam-spark-jgmd.vercel.app
+        value: https://exam-spark-alpha.vercel.app,https://exam-spark-self.vercel.app
+      - key: GEMINI_API_KEY
+        sync: false 
